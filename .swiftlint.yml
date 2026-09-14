@@ -4,6 +4,8 @@ opt_in_rules:
   - empty_count
   - force_unwrapping
   - force_try
+
+analyzer_rules:
   - unused_import
 
 disabled_rules:
