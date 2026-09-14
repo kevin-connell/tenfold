@@ -1,0 +1,10 @@
+line_length: 120
+
+opt_in_rules:
+  - empty_count
+  - force_unwrapping
+  - force_try
+  - unused_import
+
+disabled_rules:
+  - trailing_whitespace
