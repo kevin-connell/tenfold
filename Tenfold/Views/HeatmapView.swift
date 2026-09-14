@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// GitHub-style contribution heatmap. Color tiers from PROJECT_MANIFESTO: 0 → White, 1–4 → Light Yellow, 5–7 → Yellow, 8–9 → Yellow-Green, 10–14 → Green, 15+ → Blue-Green.
+/// Calendar heatmap using neutral progress tiers from no activity through activity above the daily reference.
 struct HeatmapView: View {
     let grid: [[(date: Date, points: Int)?]]
     var cellSize: CGFloat = 14
@@ -8,9 +8,9 @@ struct HeatmapView: View {
 
     private static let weekdayLetters = ["S", "M", "T", "W", "T", "F", "S"]
     private static let monthFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "MMM"
-        return f
+        let formatter = DateFormatter()
+        formatter.dateFormat = "MMM"
+        return formatter
     }()
 
     private var columnCount: Int {
@@ -151,27 +151,27 @@ enum HeatmapColors {
 
     /// 1–4 → Light Yellow
     static var tier1: Color {
-        Color(light: (0.95, 0.95, 0.7), dark: (0.6, 0.6, 0.25))
+        Color(light: .init(0.95, 0.95, 0.7), dark: .init(0.6, 0.6, 0.25))
     }
 
     /// 5–7 → Yellow
     static var tier2: Color {
-        Color(light: (0.9, 0.9, 0.4), dark: (0.7, 0.7, 0.2))
+        Color(light: .init(0.9, 0.9, 0.4), dark: .init(0.7, 0.7, 0.2))
     }
 
     /// 8–9 → Yellow-Green
     static var tier3: Color {
-        Color(light: (0.65, 0.85, 0.4), dark: (0.45, 0.7, 0.3))
+        Color(light: .init(0.65, 0.85, 0.4), dark: .init(0.45, 0.7, 0.3))
     }
 
     /// 10–14 → Green
     static var tier4: Color {
-        Color(light: (0.35, 0.75, 0.35), dark: (0.3, 0.65, 0.3))
+        Color(light: .init(0.35, 0.75, 0.35), dark: .init(0.3, 0.65, 0.3))
     }
 
     /// 15+ → Blue-Green
     static var tier5: Color {
-        Color(light: (0.2, 0.6, 0.55), dark: (0.25, 0.55, 0.5))
+        Color(light: .init(0.2, 0.6, 0.55), dark: .init(0.25, 0.55, 0.5))
     }
 
     static func color(forTier tier: Int) -> Color {
@@ -186,12 +186,29 @@ enum HeatmapColors {
     }
 }
 
+private struct RGBColorComponents {
+    let red: Double
+    let green: Double
+    let blue: Double
+
+    init(_ red: Double, _ green: Double, _ blue: Double) {
+        self.red = red
+        self.green = green
+        self.blue = blue
+    }
+}
+
 private extension Color {
-    init(light: (Double, Double, Double), dark: (Double, Double, Double)) {
+    init(light: RGBColorComponents, dark: RGBColorComponents) {
         self.init(
             UIColor { trait in
-                let (r, g, b) = trait.userInterfaceStyle == .dark ? dark : light
-                return UIColor(red: r, green: g, blue: b, alpha: 1)
+                let components = trait.userInterfaceStyle == .dark ? dark : light
+                return UIColor(
+                    red: components.red,
+                    green: components.green,
+                    blue: components.blue,
+                    alpha: 1
+                )
             }
         )
     }
@@ -199,13 +216,13 @@ private extension Color {
 
 #Preview {
     var grid: [[(date: Date, points: Int)?]] = (0 ..< 7).map { _ in (0 ..< 52).map { _ in nil } }
-    let cal = Calendar.current
-    var date = cal.date(byAdding: .day, value: -364, to: Date())!
+    let calendar = Calendar.current
+    var date = calendar.date(byAdding: .day, value: -364, to: Date()) ?? Date()
     for col in 0 ..< 52 {
         for row in 0 ..< 7 {
-            let points = (0 ... 5).randomElement()!
+            let points = (col + row) % 6
             grid[row][col] = (date: date, points: points * 3)
-            date = cal.date(byAdding: .day, value: 1, to: date)!
+            date = calendar.date(byAdding: .day, value: 1, to: date) ?? date
         }
     }
     return HeatmapView(grid: grid)

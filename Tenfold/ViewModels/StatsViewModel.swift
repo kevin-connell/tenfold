@@ -11,7 +11,7 @@ final class StatsViewModel {
     var totalDays: Int = 0
     /// 7 rows (weekday) × 52 columns (weeks). Each cell is (date, points). Nil when cell is empty.
     var heatmapGrid: [[(date: Date, points: Int)?]] = []
-    /// Weekly average (points per day) over time. Each element is (end date of week, average). Starts when user has a full 7 days.
+    /// Weekly average over time. Each element is an end date and average. Starts after a full seven days.
     var weeklyAverageSeries: [(date: Date, weeklyAverage: Double)] = []
     /// Pace delta (actual − expected) as of each day from first entry to today.
     var paceDeltaSeries: [(date: Date, paceDelta: Int)] = []
@@ -28,37 +28,50 @@ final class StatsViewModel {
 
     func load() {
         let entries = fetchDayEntries()
-        let versions = fetchHabitVersions()
+        let records = fetchDailyRecords()
+        let revisions = fetchHabitRevisions()
         runningTotal = StatsEngine.runningTotal(
             dayEntries: entries,
-            habitVersions: versions
+            dailyRecords: records,
+            habitRevisions: revisions
         )
         firstEntryDate = entries.map(\.date).min().map { DateUtils.startOfDay($0) }
         totalDays = firstEntryDate.map { DateUtils.daysSinceFirstEntry(firstEntryDate: $0) } ?? 0
         dailyAverage = StatsEngine.dailyAverage(totalPoints: runningTotal, totalDays: max(1, totalDays))
-        weeklyAverage = StatsEngine.weeklyAverage(dayEntries: entries, habitVersions: versions)
+        weeklyAverage = StatsEngine.weeklyAverage(
+            dayEntries: entries,
+            dailyRecords: records,
+            habitRevisions: revisions
+        )
         paceDelta = StatsEngine.paceDelta(actualPoints: runningTotal, firstEntryDate: firstEntryDate)
-        heatmapGrid = buildHeatmapGrid(entries: entries, versions: versions)
+        heatmapGrid = buildHeatmapGrid(entries: entries, records: records, revisions: revisions)
         weeklyAverageSeries = StatsEngine.weeklyAveragesOverTime(
             dayEntries: entries,
-            habitVersions: versions,
+            dailyRecords: records,
+            habitRevisions: revisions,
             calendar: calendar
         )
         paceDeltaSeries = StatsEngine.paceDeltaOverTime(
             dayEntries: entries,
-            habitVersions: versions,
+            dailyRecords: records,
+            habitRevisions: revisions,
             calendar: calendar
         )
         allTimeAverageSeries = StatsEngine.allTimeAverageOverTime(
             dayEntries: entries,
-            habitVersions: versions,
+            dailyRecords: records,
+            habitRevisions: revisions,
             calendar: calendar
         )
     }
 
     /// Builds 7×N grid: row = weekday (0=Sun … 6=Sat), col = calendar week.
     /// First column is the week containing the first entry; Sun–Thu before that day stay blank.
-    private func buildHeatmapGrid(entries: [DayEntry], versions: [HabitVersion]) -> [[(date: Date, points: Int)?]] {
+    private func buildHeatmapGrid(
+        entries: [DayEntry],
+        records: [DailyHabitRecord],
+        revisions: [HabitRevision]
+    ) -> [[(date: Date, points: Int)?]] {
         let end = DateUtils.today
         let start: Date
         if let first = entries.map(\.date).min().map({ DateUtils.startOfDay($0) }) {
@@ -84,7 +97,8 @@ final class StatsViewModel {
             from: start,
             to: end,
             dayEntries: entries,
-            habitVersions: versions,
+            dailyRecords: records,
+            habitRevisions: revisions,
             calendar: calendar
         )
         for item in data {
@@ -99,11 +113,15 @@ final class StatsViewModel {
     }
 
     private func fetchDayEntries() -> [DayEntry] {
-        var descriptor = FetchDescriptor<DayEntry>(sortBy: [SortDescriptor(\.date)])
-        return (try? modelContext.fetch(descriptor)) ?? []
+        let descriptor = FetchDescriptor<DayEntry>(sortBy: [SortDescriptor(\.date)])
+        return modelContext.fetchReporting(descriptor)
     }
 
-    private func fetchHabitVersions() -> [HabitVersion] {
-        (try? modelContext.fetch(FetchDescriptor<HabitVersion>())) ?? []
+    private func fetchDailyRecords() -> [DailyHabitRecord] {
+        modelContext.fetchReporting(FetchDescriptor<DailyHabitRecord>())
+    }
+
+    private func fetchHabitRevisions() -> [HabitRevision] {
+        modelContext.fetchReporting(FetchDescriptor<HabitRevision>())
     }
 }

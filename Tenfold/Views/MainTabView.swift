@@ -2,8 +2,6 @@ import SwiftData
 import SwiftUI
 
 struct MainTabView: View {
-    @Environment(\.modelContext) private var modelContext
-
     var body: some View {
         TabView {
             NavigationStack {
@@ -27,8 +25,5 @@ struct MainTabView: View {
             }
         }
         .background(Color.background)
-        .task {
-            try? SeedService.seedIfNeeded(context: modelContext)
-        }
     }
 }

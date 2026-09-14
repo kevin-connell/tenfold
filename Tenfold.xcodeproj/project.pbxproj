@@ -16,20 +16,22 @@
 		TFD0010000000000000000007 /* Tenfold/ViewModels/StatsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000007 /* Tenfold/ViewModels/StatsViewModel.swift */; };
 		TFD0010000000000000000008 /* Tenfold/ViewModels/HabitsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000008 /* Tenfold/ViewModels/HabitsViewModel.swift */; };
 		TFD0010000000000000000009 /* Tenfold/Models/Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000009 /* Tenfold/Models/Habit.swift */; };
-		TFD001000000000000000000A /* Tenfold/Models/HabitVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000000A /* Tenfold/Models/HabitVersion.swift */; };
+		TFD001000000000000000000A /* Tenfold/Models/HabitRevision.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000000A /* Tenfold/Models/HabitRevision.swift */; };
 		TFD001000000000000000000B /* Tenfold/Models/DayEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000000B /* Tenfold/Models/DayEntry.swift */; };
 		TFD001000000000000000000C /* Tenfold/Services/StatsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000000C /* Tenfold/Services/StatsEngine.swift */; };
 		TFD001000000000000000000D /* Tenfold/Services/DateUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000000D /* Tenfold/Services/DateUtils.swift */; };
 		TFD001000000000000000000E /* Tenfold/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000000E /* Tenfold/Assets.xcassets */; };
 		TFD001000000000000000000F /* Tenfold/LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000000F /* Tenfold/LaunchScreen.storyboard */; };
-		TFD0010000000000000000010 /* Tenfold/Services/SeedService.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000010 /* Tenfold/Services/SeedService.swift */; };
-		TFD0010000000000000000011 /* seedHabits.json in Resources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000011 /* seedHabits.json */; };
-		TFD0010000000000000000012 /* seedDayEntries.json in Resources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000012 /* seedDayEntries.json */; };
+		TFD0010000000000000000010 /* Tenfold/Models/DailyHabitRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000010 /* Tenfold/Models/DailyHabitRecord.swift */; };
 		TFD0010000000000000000013 /* Tenfold/Views/HeatmapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000013 /* Tenfold/Views/HeatmapView.swift */; };
 		TFD0010000000000000000014 /* Charts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000014 /* Charts.framework */; };
-		TFD0010000000000000000015 /* Tenfold/Views/StackingScrollExample.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000015 /* Tenfold/Views/StackingScrollExample.swift */; };
 		TFD0010000000000000000016 /* Tenfold/DesignSystem/ColorTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000016 /* Tenfold/DesignSystem/ColorTokens.swift */; };
 		TFD0010000000000000000017 /* Tenfold/DesignSystem/ColorMixing.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000017 /* Tenfold/DesignSystem/ColorMixing.swift */; };
+		TFD0010000000000000000018 /* Tenfold/Services/PersistenceReporting.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000018 /* Tenfold/Services/PersistenceReporting.swift */; };
+		TFD0010000000000000000019 /* Tenfold/Views/DayHabitRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD0020000000000000000019 /* Tenfold/Views/DayHabitRow.swift */; };
+		TFD001000000000000000001A /* Tenfold/Views/DayProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000001A /* Tenfold/Views/DayProgressRing.swift */; };
+		TFD001000000000000000001B /* Tenfold/Views/DayStripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD002000000000000000001B /* Tenfold/Views/DayStripView.swift */; };
+		TFD1010000000000000000001 /* DomainRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TFD1020000000000000000001 /* DomainRulesTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -42,21 +44,24 @@
 		TFD0020000000000000000007 /* Tenfold/ViewModels/StatsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/ViewModels/StatsViewModel.swift; sourceTree = SOURCE_ROOT; };
 		TFD0020000000000000000008 /* Tenfold/ViewModels/HabitsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/ViewModels/HabitsViewModel.swift; sourceTree = SOURCE_ROOT; };
 		TFD0020000000000000000009 /* Tenfold/Models/Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Models/Habit.swift; sourceTree = SOURCE_ROOT; };
-		TFD002000000000000000000A /* Tenfold/Models/HabitVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Models/HabitVersion.swift; sourceTree = SOURCE_ROOT; };
+		TFD002000000000000000000A /* Tenfold/Models/HabitRevision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Models/HabitRevision.swift; sourceTree = SOURCE_ROOT; };
 		TFD002000000000000000000B /* Tenfold/Models/DayEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Models/DayEntry.swift; sourceTree = SOURCE_ROOT; };
 		TFD002000000000000000000C /* Tenfold/Services/StatsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Services/StatsEngine.swift; sourceTree = SOURCE_ROOT; };
 		TFD002000000000000000000D /* Tenfold/Services/DateUtils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Services/DateUtils.swift; sourceTree = SOURCE_ROOT; };
 		TFD002000000000000000000E /* Tenfold/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Tenfold/Assets.xcassets; sourceTree = SOURCE_ROOT; };
 		TFD002000000000000000000F /* Tenfold/LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Tenfold/LaunchScreen.storyboard; sourceTree = SOURCE_ROOT; };
-		TFD0020000000000000000010 /* Tenfold/Services/SeedService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Services/SeedService.swift; sourceTree = SOURCE_ROOT; };
-		TFD0020000000000000000011 /* seedHabits.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seedHabits.json; sourceTree = SOURCE_ROOT; };
-		TFD0020000000000000000012 /* seedDayEntries.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = seedDayEntries.json; sourceTree = SOURCE_ROOT; };
+		TFD0020000000000000000010 /* Tenfold/Models/DailyHabitRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Models/DailyHabitRecord.swift; sourceTree = SOURCE_ROOT; };
 		TFD0020000000000000000013 /* Tenfold/Views/HeatmapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Views/HeatmapView.swift; sourceTree = SOURCE_ROOT; };
 		TFD0020000000000000000014 /* Charts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Charts.framework; path = System/Library/Frameworks/Charts.framework; sourceTree = SDKROOT; };
-		TFD0020000000000000000015 /* Tenfold/Views/StackingScrollExample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Views/StackingScrollExample.swift; sourceTree = SOURCE_ROOT; };
 		TFD0020000000000000000016 /* Tenfold/DesignSystem/ColorTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/DesignSystem/ColorTokens.swift; sourceTree = SOURCE_ROOT; };
 		TFD0020000000000000000017 /* Tenfold/DesignSystem/ColorMixing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/DesignSystem/ColorMixing.swift; sourceTree = SOURCE_ROOT; };
+		TFD0020000000000000000018 /* Tenfold/Services/PersistenceReporting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Services/PersistenceReporting.swift; sourceTree = SOURCE_ROOT; };
+		TFD0020000000000000000019 /* Tenfold/Views/DayHabitRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Views/DayHabitRow.swift; sourceTree = SOURCE_ROOT; };
+		TFD002000000000000000001A /* Tenfold/Views/DayProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Views/DayProgressRing.swift; sourceTree = SOURCE_ROOT; };
+		TFD002000000000000000001B /* Tenfold/Views/DayStripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tenfold/Views/DayStripView.swift; sourceTree = SOURCE_ROOT; };
 		TFD0030000000000000000001 /* Tenfold.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tenfold.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		TFD1020000000000000000001 /* DomainRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TenfoldTests/DomainRulesTests.swift; sourceTree = SOURCE_ROOT; };
+		TFD1030000000000000000001 /* TenfoldTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TenfoldTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -68,6 +73,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		TFD1060000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -75,6 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				TFD0050000000000000000002 /* Tenfold */,
+				TFD1050000000000000000001 /* TenfoldTests */,
 				TFD0050000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -90,8 +103,6 @@
 				TFD0050000000000000000008 /* DesignSystem */,
 				TFD002000000000000000000E /* Tenfold/Assets.xcassets */,
 				TFD002000000000000000000F /* Tenfold/LaunchScreen.storyboard */,
-				TFD0020000000000000000011 /* seedHabits.json */,
-				TFD0020000000000000000012 /* seedDayEntries.json */,
 			);
 			path = Tenfold;
 			sourceTree = "<group>";
@@ -100,6 +111,7 @@
 			isa = PBXGroup;
 			children = (
 				TFD0030000000000000000001 /* Tenfold.app */,
+				TFD1030000000000000000001 /* TenfoldTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -108,8 +120,9 @@
 			isa = PBXGroup;
 			children = (
 				TFD0020000000000000000009 /* Tenfold/Models/Habit.swift */,
-				TFD002000000000000000000A /* Tenfold/Models/HabitVersion.swift */,
+				TFD002000000000000000000A /* Tenfold/Models/HabitRevision.swift */,
 				TFD002000000000000000000B /* Tenfold/Models/DayEntry.swift */,
+				TFD0020000000000000000010 /* Tenfold/Models/DailyHabitRecord.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -119,8 +132,10 @@
 			children = (
 				TFD0020000000000000000002 /* Tenfold/Views/MainTabView.swift */,
 				TFD0020000000000000000003 /* Tenfold/Views/DayView.swift */,
+				TFD0020000000000000000019 /* Tenfold/Views/DayHabitRow.swift */,
+				TFD002000000000000000001A /* Tenfold/Views/DayProgressRing.swift */,
+				TFD002000000000000000001B /* Tenfold/Views/DayStripView.swift */,
 				TFD0020000000000000000013 /* Tenfold/Views/HeatmapView.swift */,
-				TFD0020000000000000000015 /* Tenfold/Views/StackingScrollExample.swift */,
 				TFD0020000000000000000004 /* Tenfold/Views/StatsView.swift */,
 				TFD0020000000000000000005 /* Tenfold/Views/HabitsView.swift */,
 			);
@@ -142,7 +157,7 @@
 			children = (
 				TFD002000000000000000000C /* Tenfold/Services/StatsEngine.swift */,
 				TFD002000000000000000000D /* Tenfold/Services/DateUtils.swift */,
-				TFD0020000000000000000010 /* Tenfold/Services/SeedService.swift */,
+				TFD0020000000000000000018 /* Tenfold/Services/PersistenceReporting.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -154,6 +169,14 @@
 				TFD0020000000000000000017 /* Tenfold/DesignSystem/ColorMixing.swift */,
 			);
 			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		TFD1050000000000000000001 /* TenfoldTests */ = {
+			isa = PBXGroup;
+			children = (
+				TFD1020000000000000000001 /* DomainRulesTests.swift */,
+			);
+			path = TenfoldTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -176,7 +199,43 @@
 			productReference = TFD0030000000000000000001 /* Tenfold.app */;
 			productType = "com.apple.product-type.application";
 		};
+		TFD1060000000000000000001 /* TenfoldTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = TFD1070000000000000000001 /* Build configuration list for PBXNativeTarget "TenfoldTests" */;
+			buildPhases = (
+				TFD1060000000000000000003 /* Sources */,
+				TFD1060000000000000000002 /* Frameworks */,
+				TFD1060000000000000000004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				TFD1100000000000000000001 /* PBXTargetDependency */,
+			);
+			name = TenfoldTests;
+			productName = TenfoldTests;
+			productReference = TFD1030000000000000000001 /* TenfoldTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
+
+/* Begin PBXContainerItemProxy section */
+		TFD1110000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = TFD0080000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = TFD0060000000000000000001;
+			remoteInfo = Tenfold;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		TFD1100000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = TFD0060000000000000000001 /* Tenfold */;
+			targetProxy = TFD1110000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXProject section */
 		TFD0080000000000000000001 /* Project object */ = {
@@ -188,6 +247,10 @@
 				TargetAttributes = {
 					TFD0060000000000000000001 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					TFD1060000000000000000001 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = TFD0060000000000000000001;
 					};
 				};
 			};
@@ -205,6 +268,7 @@
 			projectRoot = "";
 			targets = (
 				TFD0060000000000000000001 /* Tenfold */,
+				TFD1060000000000000000001 /* TenfoldTests */,
 			);
 		};
 /* End PBXProject section */
@@ -216,8 +280,13 @@
 			files = (
 				TFD001000000000000000000E /* Tenfold/Assets.xcassets in Resources */,
 				TFD001000000000000000000F /* Tenfold/LaunchScreen.storyboard in Resources */,
-				TFD0010000000000000000011 /* seedHabits.json in Resources */,
-				TFD0010000000000000000012 /* seedDayEntries.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		TFD1060000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -231,21 +300,32 @@
 				TFD0010000000000000000001 /* Tenfold/TenfoldApp.swift in Sources */,
 				TFD0010000000000000000002 /* Tenfold/Views/MainTabView.swift in Sources */,
 				TFD0010000000000000000003 /* Tenfold/Views/DayView.swift in Sources */,
+				TFD0010000000000000000019 /* Tenfold/Views/DayHabitRow.swift in Sources */,
+				TFD001000000000000000001A /* Tenfold/Views/DayProgressRing.swift in Sources */,
+				TFD001000000000000000001B /* Tenfold/Views/DayStripView.swift in Sources */,
 				TFD0010000000000000000004 /* Tenfold/Views/StatsView.swift in Sources */,
 				TFD0010000000000000000005 /* Tenfold/Views/HabitsView.swift in Sources */,
 				TFD0010000000000000000006 /* Tenfold/ViewModels/DayViewModel.swift in Sources */,
 				TFD0010000000000000000007 /* Tenfold/ViewModels/StatsViewModel.swift in Sources */,
 				TFD0010000000000000000008 /* Tenfold/ViewModels/HabitsViewModel.swift in Sources */,
 				TFD0010000000000000000009 /* Tenfold/Models/Habit.swift in Sources */,
-				TFD001000000000000000000A /* Tenfold/Models/HabitVersion.swift in Sources */,
+				TFD001000000000000000000A /* Tenfold/Models/HabitRevision.swift in Sources */,
 				TFD001000000000000000000B /* Tenfold/Models/DayEntry.swift in Sources */,
+				TFD0010000000000000000010 /* Tenfold/Models/DailyHabitRecord.swift in Sources */,
 				TFD001000000000000000000C /* Tenfold/Services/StatsEngine.swift in Sources */,
 				TFD001000000000000000000D /* Tenfold/Services/DateUtils.swift in Sources */,
-				TFD0010000000000000000010 /* Tenfold/Services/SeedService.swift in Sources */,
+				TFD0010000000000000000018 /* Tenfold/Services/PersistenceReporting.swift in Sources */,
 				TFD0010000000000000000013 /* Tenfold/Views/HeatmapView.swift in Sources */,
-				TFD0010000000000000000015 /* Tenfold/Views/StackingScrollExample.swift in Sources */,
 				TFD0010000000000000000016 /* Tenfold/DesignSystem/ColorTokens.swift in Sources */,
 				TFD0010000000000000000017 /* Tenfold/DesignSystem/ColorMixing.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		TFD1060000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				TFD1010000000000000000001 /* DomainRulesTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,6 +502,46 @@
 			};
 			name = Release;
 		};
+		TFD1090000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7UT356TU75;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tenfold.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tenfold.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tenfold";
+			};
+			name = Debug;
+		};
+		TFD1090000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7UT356TU75;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.tenfold.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Tenfold.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Tenfold";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -439,6 +559,15 @@
 			buildConfigurations = (
 				TFD0090000000000000000003 /* Debug */,
 				TFD0090000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		TFD1070000000000000000001 /* Build configuration list for PBXNativeTarget "TenfoldTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				TFD1090000000000000000001 /* Debug */,
+				TFD1090000000000000000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -3,6 +3,7 @@ import SwiftData
 
 @Model
 final class Habit {
+    @Attribute(.unique)
     var id: UUID
     var name: String
     var icon: String
@@ -24,4 +25,12 @@ final class Habit {
     }
 
     var isArchived: Bool { archivedAt != nil }
+
+    func wasAvailable(on date: Date) -> Bool {
+        let day = DateUtils.startOfDay(date)
+        let createdDay = DateUtils.startOfDay(createdAt)
+        guard createdDay <= day else { return false }
+        guard let archivedAt else { return true }
+        return day < DateUtils.startOfDay(archivedAt)
+    }
 }

@@ -3,33 +3,13 @@ import SwiftData
 
 @Model
 final class DayEntry {
+    @Attribute(.unique)
     var id: UUID
+    @Attribute(.unique)
     var date: Date
-    var completedHabitIDStrings: [String]
-    var pinnedHabitIDStrings: [String] = []
 
-    init(id: UUID = UUID(), date: Date, completedHabitIDs: [UUID] = [], pinnedHabitIDs: [UUID] = []) {
+    init(id: UUID = UUID(), date: Date) {
         self.id = id
-        self.date = date
-        self.completedHabitIDStrings = completedHabitIDs.map(\.uuidString)
-        self.pinnedHabitIDStrings = pinnedHabitIDs.map(\.uuidString)
-    }
-
-    var completedHabitIDs: [UUID] {
-        get {
-            completedHabitIDStrings.compactMap { UUID(uuidString: $0) }
-        }
-        set {
-            completedHabitIDStrings = newValue.map(\.uuidString)
-        }
-    }
-
-    var pinnedHabitIDs: [UUID] {
-        get {
-            pinnedHabitIDStrings.compactMap { UUID(uuidString: $0) }
-        }
-        set {
-            pinnedHabitIDStrings = newValue.map(\.uuidString)
-        }
+        self.date = DateUtils.startOfDay(date)
     }
 }

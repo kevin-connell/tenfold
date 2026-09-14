@@ -12,23 +12,23 @@ extension Color {
         let ui1 = UIColor(color1)
         let ui2 = UIColor(color2)
 
-        var r1: CGFloat = 0
-        var g1: CGFloat = 0
-        var b1: CGFloat = 0
-        var a1: CGFloat = 0
+        var redOne: CGFloat = 0
+        var greenOne: CGFloat = 0
+        var blueOne: CGFloat = 0
+        var alphaOne: CGFloat = 0
 
-        var r2: CGFloat = 0
-        var g2: CGFloat = 0
-        var b2: CGFloat = 0
-        var a2: CGFloat = 0
+        var redTwo: CGFloat = 0
+        var greenTwo: CGFloat = 0
+        var blueTwo: CGFloat = 0
+        var alphaTwo: CGFloat = 0
 
-        ui1.getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
-        ui2.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
+        ui1.getRed(&redOne, green: &greenOne, blue: &blueOne, alpha: &alphaOne)
+        ui2.getRed(&redTwo, green: &greenTwo, blue: &blueTwo, alpha: &alphaTwo)
 
         return Color(
-            red: r1 * (1 - ratio) + r2 * ratio,
-            green: g1 * (1 - ratio) + g2 * ratio,
-            blue: b1 * (1 - ratio) + b2 * ratio
+            red: redOne * (1 - ratio) + redTwo * ratio,
+            green: greenOne * (1 - ratio) + greenTwo * ratio,
+            blue: blueOne * (1 - ratio) + blueTwo * ratio
         )
     }
 }

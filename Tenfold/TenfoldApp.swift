@@ -6,10 +6,12 @@ struct TenfoldApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Habit.self,
-            HabitVersion.self,
-            DayEntry.self
+            HabitRevision.self,
+            DayEntry.self,
+            DailyHabitRecord.self
         ])
         let modelConfiguration = ModelConfiguration(
+            "TenfoldV2",
             schema: schema,
             isStoredInMemoryOnly: false
         )

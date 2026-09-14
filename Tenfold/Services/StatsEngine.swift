@@ -3,17 +3,18 @@ import Foundation
 enum StatsEngine {
     static let dailyTarget = 10
 
-    /// Total points across all days, using HabitVersion valid for each day.
+    /// Total points across all days, using the habit revision effective for each day.
     static func runningTotal(
         dayEntries: [DayEntry],
-        habitVersions: [HabitVersion],
+        dailyRecords: [DailyHabitRecord],
+        habitRevisions: [HabitRevision],
         calendar _: Calendar = .current
     ) -> Int {
         dayEntries.reduce(0) { sum, entry in
             sum + pointsForDay(
                 date: entry.date,
-                completedHabitIDs: entry.completedHabitIDs,
-                habitVersions: habitVersions
+                completedHabitIDs: completedHabitIDs(for: entry.id, in: dailyRecords),
+                habitRevisions: habitRevisions
             )
         }
     }
@@ -22,15 +23,15 @@ enum StatsEngine {
     static func pointsForDay(
         date: Date,
         completedHabitIDs: [UUID],
-        habitVersions: [HabitVersion]
+        habitRevisions: [HabitRevision]
     ) -> Int {
         let dayStart = DateUtils.startOfDay(date)
         return completedHabitIDs.reduce(0) { sum, habitId in
-            let version = habitVersions
+            let revision = habitRevisions
                 .filter { $0.habitId == habitId }
-                .filter { $0.validFrom <= dayStart && ($0.validTo == nil || $0.validTo! >= dayStart) }
-                .max(by: { $0.validFrom < $1.validFrom })
-            return sum + (version?.pointValue ?? 0)
+                .filter { DateUtils.startOfDay($0.effectiveFrom) <= dayStart }
+                .max(by: { $0.effectiveFrom < $1.effectiveFrom })
+            return sum + (revision?.pointValue ?? 0)
         }
     }
 
@@ -41,20 +42,25 @@ enum StatsEngine {
 
     static func weeklyAverage(
         dayEntries: [DayEntry],
-        habitVersions: [HabitVersion],
-        calendar: Calendar = .current
+        dailyRecords: [DailyHabitRecord],
+        habitRevisions: [HabitRevision],
+        calendar: Calendar = .current,
+        asOf date: Date = Date()
     ) -> Double {
-        let now = Date()
-        guard let weekStart = calendar.date(byAdding: .day, value: -6, to: calendar.startOfDay(for: now)) else {
+        let day = calendar.startOfDay(for: date)
+        guard let weekStart = calendar.date(byAdding: .day, value: -6, to: day) else {
             return 0
         }
         let entriesInWeek = dayEntries.filter { DateUtils.startOfDay($0.date) >= weekStart }
+        guard let firstEntryDate = dayEntries.map(\.date).min() else { return 0 }
         let total = runningTotal(
             dayEntries: entriesInWeek,
-            habitVersions: habitVersions,
+            dailyRecords: dailyRecords,
+            habitRevisions: habitRevisions,
             calendar: calendar
         )
-        let daysCount = max(1, entriesInWeek.count)
+        let measurementStart = max(DateUtils.startOfDay(firstEntryDate), weekStart)
+        let daysCount = DateUtils.totalDays(from: measurementStart, to: day)
         return Double(total) / Double(daysCount)
     }
 
@@ -86,7 +92,8 @@ enum StatsEngine {
         from startDate: Date,
         to endDate: Date,
         dayEntries: [DayEntry],
-        habitVersions: [HabitVersion],
+        dailyRecords: [DailyHabitRecord],
+        habitRevisions: [HabitRevision],
         calendar: Calendar = .current
     ) -> [(date: Date, points: Int)] {
         var result: [(date: Date, points: Int)] = []
@@ -100,8 +107,8 @@ enum StatsEngine {
             if let entry = entriesByDate[current] {
                 points = pointsForDay(
                     date: entry.date,
-                    completedHabitIDs: entry.completedHabitIDs,
-                    habitVersions: habitVersions
+                    completedHabitIDs: completedHabitIDs(for: entry.id, in: dailyRecords),
+                    habitRevisions: habitRevisions
                 )
             } else {
                 points = 0
@@ -116,10 +123,11 @@ enum StatsEngine {
     /// Number of days to show in the heatmap (52 weeks).
     static let heatmapDays = 52 * 7
 
-    /// Pace delta as of each day from first entry to today. Each point is (date, actualCumulative - expectedCumulative).
+    /// Pace delta as of each day from first entry to today.
     static func paceDeltaOverTime(
         dayEntries: [DayEntry],
-        habitVersions: [HabitVersion],
+        dailyRecords: [DailyHabitRecord],
+        habitRevisions: [HabitRevision],
         calendar: Calendar = .current
     ) -> [(date: Date, paceDelta: Int)] {
         guard let first = dayEntries.map(\.date).min().map({ DateUtils.startOfDay($0) }) else {
@@ -130,24 +138,26 @@ enum StatsEngine {
             from: first,
             to: today,
             dayEntries: dayEntries,
-            habitVersions: habitVersions,
+            dailyRecords: dailyRecords,
+            habitRevisions: habitRevisions,
             calendar: calendar
         )
         var result: [(date: Date, paceDelta: Int)] = []
         var cumulative = 0
-        for (i, item) in dayByDay.enumerated() {
+        for (index, item) in dayByDay.enumerated() {
             cumulative += item.points
-            let daysCount = i + 1
+            let daysCount = index + 1
             let expected = daysCount * dailyTarget
             result.append((date: item.date, paceDelta: cumulative - expected))
         }
         return result
     }
 
-    /// All-time daily average as of each day from first entry to today. Each point is (date, cumulativePoints / daysSoFar).
+    /// All-time daily average as of each day from first entry to today.
     static func allTimeAverageOverTime(
         dayEntries: [DayEntry],
-        habitVersions: [HabitVersion],
+        dailyRecords: [DailyHabitRecord],
+        habitRevisions: [HabitRevision],
         calendar: Calendar = .current
     ) -> [(date: Date, dailyAverage: Double)] {
         guard let first = dayEntries.map(\.date).min().map({ DateUtils.startOfDay($0) }) else {
@@ -158,14 +168,15 @@ enum StatsEngine {
             from: first,
             to: today,
             dayEntries: dayEntries,
-            habitVersions: habitVersions,
+            dailyRecords: dailyRecords,
+            habitRevisions: habitRevisions,
             calendar: calendar
         )
         var result: [(date: Date, dailyAverage: Double)] = []
         var cumulative = 0
-        for (i, item) in dayByDay.enumerated() {
+        for (index, item) in dayByDay.enumerated() {
             cumulative += item.points
-            let daysCount = i + 1
+            let daysCount = index + 1
             result.append((date: item.date, dailyAverage: Double(cumulative) / Double(daysCount)))
         }
         return result
@@ -175,7 +186,8 @@ enum StatsEngine {
     /// Each point is (date, average over that day and the previous 6). Smooth curve, one point per day.
     static func weeklyAveragesOverTime(
         dayEntries: [DayEntry],
-        habitVersions: [HabitVersion],
+        dailyRecords: [DailyHabitRecord],
+        habitRevisions: [HabitRevision],
         calendar: Calendar = .current
     ) -> [(date: Date, weeklyAverage: Double)] {
         guard let first = dayEntries.map(\.date).min().map({ DateUtils.startOfDay($0) }) else {
@@ -190,18 +202,28 @@ enum StatsEngine {
             from: first,
             to: today,
             dayEntries: dayEntries,
-            habitVersions: habitVersions,
+            dailyRecords: dailyRecords,
+            habitRevisions: habitRevisions,
             calendar: calendar
         )
         guard dayByDay.count >= 7 else { return [] }
         var result: [(date: Date, weeklyAverage: Double)] = []
         var sum = dayByDay.prefix(7).reduce(0) { $0 + $1.points }
         result.append((date: dayByDay[6].date, weeklyAverage: Double(sum) / 7.0))
-        for i in 7 ..< dayByDay.count {
-            sum -= dayByDay[i - 7].points
-            sum += dayByDay[i].points
-            result.append((date: dayByDay[i].date, weeklyAverage: Double(sum) / 7.0))
+        for index in 7 ..< dayByDay.count {
+            sum -= dayByDay[index - 7].points
+            sum += dayByDay[index].points
+            result.append((date: dayByDay[index].date, weeklyAverage: Double(sum) / 7.0))
         }
         return result
+    }
+
+    private static func completedHabitIDs(
+        for dayEntryId: UUID,
+        in dailyRecords: [DailyHabitRecord]
+    ) -> [UUID] {
+        dailyRecords
+            .filter { $0.dayEntryId == dayEntryId && $0.isCompleted }
+            .map(\.habitId)
     }
 }

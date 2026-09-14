@@ -4,8 +4,9 @@ import SwiftData
 @Observable
 final class HabitsViewModel {
     var habits: [Habit] = []
-    var showArchived: Bool = false
+    var showArchived = false
 
+    private var revisions: [HabitRevision] = []
     private let modelContext: ModelContext
 
     init(modelContext: ModelContext) {
@@ -14,7 +15,7 @@ final class HabitsViewModel {
     }
 
     func load() {
-        var descriptor: FetchDescriptor<Habit>
+        let descriptor: FetchDescriptor<Habit>
         if showArchived {
             descriptor = FetchDescriptor<Habit>(sortBy: [SortDescriptor(\.createdAt)])
         } else {
@@ -23,64 +24,71 @@ final class HabitsViewModel {
                 sortBy: [SortDescriptor(\.createdAt)]
             )
         }
-        habits = (try? modelContext.fetch(descriptor)) ?? []
-    }
-
-    func addHabit(name: String, pointValue: Int = 1) {
-        let habit = Habit(name: name)
-        modelContext.insert(habit)
-        let version = HabitVersion(
-            habitId: habit.id,
-            pointValue: pointValue,
-            validFrom: DateUtils.today
+        habits = modelContext.fetchReporting(descriptor)
+        revisions = modelContext.fetchReporting(
+            FetchDescriptor<HabitRevision>(sortBy: [SortDescriptor(\.effectiveFrom)])
         )
-        modelContext.insert(version)
-        try? modelContext.save()
-        load()
     }
 
-    func updateName(_ habit: Habit, to newName: String) {
-        habit.name = newName
-        try? modelContext.save()
-        load()
-    }
-
-    func setPointValue(_ habit: Habit, to newValue: Int) {
-        let newValue = max(0, newValue)
+    func addHabit(name: String, pointValue: Int = 1, icon: String = "star.fill") {
         let today = DateUtils.today
-        let habitId = habit.id
-        let descriptor = FetchDescriptor<HabitVersion>(
-            predicate: #Predicate<HabitVersion> { $0.habitId == habitId }
-        )
-        let versions = (try? modelContext.fetch(descriptor)) ?? []
-        if let current = versions.filter({ $0.validTo == nil }).first {
-            current.validTo = today
-        }
-        let newVersion = HabitVersion(
+        let habit = Habit(name: name, icon: icon, createdAt: today)
+        modelContext.insert(habit)
+        modelContext.insert(HabitRevision(
             habitId: habit.id,
-            pointValue: newValue,
-            validFrom: today
-        )
-        modelContext.insert(newVersion)
-        try? modelContext.save()
-        load()
+            name: name,
+            icon: icon,
+            pointValue: max(0, pointValue),
+            effectiveFrom: today
+        ))
+        saveAndReload()
+    }
+
+    /// Updates today's revision in place, or creates a revision effective today.
+    /// Earlier calendar days always resolve to an earlier revision.
+    func updateHabit(_ habit: Habit, name: String, pointValue: Int) {
+        let today = DateUtils.today
+        let value = max(0, pointValue)
+        let current = currentRevision(for: habit)
+
+        if let todayRevision = revisions.first(where: {
+            $0.habitId == habit.id && DateUtils.isSameDay($0.effectiveFrom, today)
+        }) {
+            todayRevision.name = name
+            todayRevision.pointValue = value
+        } else {
+            modelContext.insert(HabitRevision(
+                habitId: habit.id,
+                name: name,
+                details: current?.details ?? "",
+                examples: current?.examples ?? [],
+                icon: current?.icon ?? habit.icon,
+                pointValue: value,
+                effectiveFrom: today
+            ))
+        }
+
+        habit.name = name
+        saveAndReload()
+    }
+
+    func currentRevision(for habit: Habit) -> HabitRevision? {
+        revisions
+            .filter { $0.habitId == habit.id && $0.isEffective(on: DateUtils.today) }
+            .max(by: { $0.effectiveFrom < $1.effectiveFrom })
     }
 
     func currentPointValue(for habit: Habit) -> Int {
-        let habitId = habit.id
-        let descriptor = FetchDescriptor<HabitVersion>(
-            predicate: #Predicate<HabitVersion> { $0.habitId == habitId }
-        )
-        let versions = (try? modelContext.fetch(descriptor)) ?? []
-        return versions
-            .filter { $0.validTo == nil }
-            .max(by: { $0.validFrom < $1.validFrom })?
-            .pointValue ?? 0
+        currentRevision(for: habit)?.pointValue ?? 0
     }
 
     func archive(_ habit: Habit) {
         habit.archivedAt = Date()
-        try? modelContext.save()
+        saveAndReload()
+    }
+
+    private func saveAndReload() {
+        modelContext.saveReporting()
         load()
     }
 }

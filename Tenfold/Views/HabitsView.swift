@@ -30,8 +30,8 @@ struct HabitsView: View {
             addSheet(viewModel: viewModel)
         }
         .sheet(item: $editingHabit) { habit in
-            if let vm = viewModel {
-                editSheet(habit: habit, viewModel: vm)
+            if let habitsViewModel = viewModel {
+                editSheet(habit: habit, viewModel: habitsViewModel)
             }
         }
     }
@@ -118,9 +118,8 @@ struct HabitsView: View {
                     Button("Save") {
                         let name = editName.trimmingCharacters(in: .whitespacesAndNewlines)
                         if !name.isEmpty {
-                            viewModel.updateName(habit, to: name)
+                            viewModel.updateHabit(habit, name: name, pointValue: editPoints)
                         }
-                        viewModel.setPointValue(habit, to: editPoints)
                         editingHabit = nil
                     }
                     .disabled(editName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
